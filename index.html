@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developer Portfolio | Level 99 Architect</title>
+    <title>Khenmedekh Ganbaatar | Level 99 CTO & Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -14,14 +15,21 @@
             --fg: oklch(95% 0.02 260);
             --muted: oklch(50% 0.05 260);
             --border: oklch(30% 0.1 260);
-            --accent: oklch(70% 0.25 320); /* Neon Magenta */
-            --cyan: oklch(80% 0.2 190);    /* Neon Cyan */
-            --lime: oklch(85% 0.2 140);    /* Neon Lime */
-            
+            --accent: oklch(70% 0.25 320);
+            /* Neon Magenta */
+            --cyan: oklch(80% 0.2 190);
+            /* Neon Cyan */
+            --lime: oklch(85% 0.2 140);
+            /* Neon Lime */
+
             --font-display: 'Press Start 2P', cursive;
             --font-body: 'VT323', monospace;
-            
+
             --pixel-size: 4px;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         /* Loading Screen */
@@ -36,14 +44,20 @@
             align-items: center;
             color: var(--lime);
             font-family: var(--font-display);
+            font-size: 1rem;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
         }
 
         .loader-bar-outer {
-            width: 300px;
+            width: 80%;
+            max-width: 300px;
             height: 30px;
             border: 4px solid var(--fg);
             margin-top: 2rem;
             padding: 4px;
+            box-sizing: border-box;
         }
 
         .loader-bar-inner {
@@ -66,7 +80,7 @@
             font-size: 1.5rem;
             line-height: 1.4;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 linear-gradient(var(--surface) 1px, transparent 1px),
                 linear-gradient(90deg, var(--surface) 1px, transparent 1px);
             background-size: 40px 40px;
@@ -87,7 +101,9 @@
             pointer-events: none;
         }
 
-        h1, h2, h3 {
+        h1,
+        h2,
+        h3 {
             font-family: var(--font-display);
             text-transform: uppercase;
             letter-spacing: -2px;
@@ -105,7 +121,7 @@
             background: var(--surface);
             padding: 2rem;
             border: var(--pixel-size) solid var(--fg);
-            box-shadow: 
+            box-shadow:
                 0 calc(var(--pixel-size) * -1) 0 0 var(--bg),
                 0 var(--pixel-size) 0 0 var(--bg),
                 calc(var(--pixel-size) * -1) 0 0 0 var(--bg),
@@ -113,9 +129,20 @@
             margin-bottom: 3rem;
         }
 
-        .pixel-box.cyan { border-color: var(--cyan); box-shadow: 0 0 15px var(--cyan); }
-        .pixel-box.magenta { border-color: var(--accent); box-shadow: 0 0 15px var(--accent); }
-        .pixel-box.lime { border-color: var(--lime); box-shadow: 0 0 15px var(--lime); }
+        .pixel-box.cyan {
+            border-color: var(--cyan);
+            box-shadow: 0 0 15px var(--cyan);
+        }
+
+        .pixel-box.magenta {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        .pixel-box.lime {
+            border-color: var(--lime);
+            box-shadow: 0 0 15px var(--lime);
+        }
 
         /* Hero Section */
         header {
@@ -136,8 +163,27 @@
         }
 
         @keyframes flicker {
-            0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% { opacity: 1; }
-            20%, 21.999%, 63%, 63.999%, 65%, 69.999% { opacity: 0.8; text-shadow: none; }
+
+            0%,
+            19.999%,
+            22%,
+            62.999%,
+            64%,
+            64.999%,
+            70%,
+            100% {
+                opacity: 1;
+            }
+
+            20%,
+            21.999%,
+            63%,
+            63.999%,
+            65%,
+            69.999% {
+                opacity: 0.8;
+                text-shadow: none;
+            }
         }
 
         .hero-subtitle {
@@ -161,7 +207,9 @@
         }
 
         @keyframes blink-animation {
-            to { visibility: hidden; }
+            to {
+                visibility: hidden;
+            }
         }
 
         /* Navigation */
@@ -173,7 +221,7 @@
             display: flex;
             gap: 2rem;
             z-index: 1000;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.8);
             padding: 1rem 2rem;
             border: 2px solid var(--fg);
         }
@@ -220,8 +268,12 @@
         /* Stats/Skills */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .stats-grid div>p:first-child {
+            white-space: nowrap;
         }
 
         .stat-bar-container {
@@ -263,15 +315,84 @@
         }
 
         @media (max-width: 600px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .pixel-box {
+                padding: 1.2rem;
+                margin-bottom: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+                margin-bottom: 2rem;
+            }
+
+            header {
+                height: auto;
+                min-height: 100vh;
+                padding: 6rem 1rem 4rem 1rem;
+                box-sizing: border-box;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+                line-height: 1.4;
+            }
+
             nav {
                 top: auto;
-                bottom: 2rem;
-                width: 90%;
+                bottom: 1.5rem;
+                width: 92%;
+                padding: 0.8rem 1rem;
+                gap: 0.5rem;
                 justify-content: space-around;
+            }
+
+            nav a {
+                font-size: 1rem;
+            }
+
+            .project-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .btn:not(#scroll-top) {
+                font-size: 0.8rem;
+                padding: 0.8rem 1.2rem;
+                width: 100% !important;
+                display: block;
+                text-align: center;
+                box-sizing: border-box;
+            }
+
+            #scroll-top {
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem !important;
+                right: 1rem !important;
+                bottom: 5.5rem !important;
+                width: auto !important;
+            }
+
+            #loader {
+                font-size: 0.75rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column !important;
+                gap: 1rem !important;
             }
         }
     </style>
 </head>
+
 <body>
     <div id="loader">
         <p>BOOTING SYSTEM...</p>
@@ -289,8 +410,8 @@
     </nav>
 
     <header>
-        <h1 class="hero-title">ALEX.DEV</h1>
-        <p class="hero-subtitle">LEVEL 99 FULLSTACK ARCHITECT</p>
+        <h1 class="hero-title">KHEBE.DEV</h1>
+        <p class="hero-subtitle">LEVEL 99 CTO & SENIOR FULLSTACK ENGINEER</p>
         <div class="pixel-box cyan" style="display:inline-block">
             <p>PRESS START TO BEGIN<span class="blink">_</span></p>
         </div>
@@ -303,8 +424,21 @@
         <section id="about">
             <h2 class="section-title">CHARACTER BIO</h2>
             <div class="pixel-box">
-                <p>A seasoned developer with 10+ years of experience in the digital realm. Specializing in high-performance web systems and elegant user interfaces. I turn caffeine into code and complex problems into simple solutions.</p>
-                <p style="margin-top: 1rem; color: var(--muted);">XP: 120,450 / 150,000</p>
+                <p>Experienced software engineer specializing in full-stack web development with a strong focus on
+                    frontend expertise. Passionate about innovation, problem-solving, and building high-quality,
+                    user-centric applications.</p>
+
+                <div style="margin-top: 1.5rem; border-top: 2px dashed var(--border); padding-top: 1.5rem;">
+                    <p
+                        style="color: var(--lime); font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 0.5rem;">
+                        ACADEMIC TRAINING [EDUCATION]</p>
+                    <p>Bachelor's Degree in Computer Software Engineering</p>
+                    <p style="color: var(--muted);">National University of Mongolia | 2018 - 2023</p>
+                    <p style="margin-top: 0.5rem; font-size: 1.2rem;">🏆 Thesis Quest: Blockchain-based school
+                        certification systems</p>
+                </div>
+
+                <p style="margin-top: 1.5rem; color: var(--muted);">XP: 85,000 / 100,000</p>
             </div>
         </section>
 
@@ -312,19 +446,55 @@
             <h2 class="section-title">RECENT QUESTS</h2>
             <div class="project-grid">
                 <div class="pixel-box magenta project-card">
-                    <h3>NEON DASHBOARD</h3>
-                    <p>A real-time data visualization tool for high-frequency trading. Built with React and D3.js.</p>
-                    <a href="#" style="color: var(--cyan); text-decoration: none; display: block; margin-top: 1rem;">[VIEW REPO]</a>
+                    <h3>PORTAL.MN [CTO]</h3>
+                    <p style="color: var(--lime); font-size: 1.1rem; margin-bottom: 0.5rem;">2025 - PRESENT | ACTIVE
+                        ROLE</p>
+                    <p>Promoted from Senior Engineer to Chief Technology Officer. Leading architectural direction,
+                        driving engineering standards, and deploying robust systems.</p>
+                    <span style="color: var(--cyan); display: block; margin-top: 1rem;">[ROLE: TECH LEAD &
+                        ARCHITECT]</span>
                 </div>
                 <div class="pixel-box magenta project-card">
-                    <h3>VOXEL ENGINE</h3>
-                    <p>A custom 3D engine built with WebGL and TypeScript. Supports procedural terrain generation.</p>
-                    <a href="#" style="color: var(--cyan); text-decoration: none; display: block; margin-top: 1rem;">[VIEW REPO]</a>
+                    <h3>MONGOLNFT [SR. DEV]</h3>
+                    <p style="color: var(--lime); font-size: 1.1rem; margin-bottom: 0.5rem;">2024 | TICKETING PLATFORM
+                    </p>
+                    <p>Led a team of 3 developers on a ticketing platform. Handled deployments, code quality reviews,
+                        and resolved critical scalability challenges.</p>
+                    <span style="color: var(--cyan); display: block; margin-top: 1rem;">[COOP: 3-MAN PARTY LEAD]</span>
                 </div>
                 <div class="pixel-box magenta project-card">
-                    <h3>CYBER CHAT</h3>
-                    <p>End-to-end encrypted messaging platform with a focus on privacy and speed. Node.js backend.</p>
-                    <a href="#" style="color: var(--cyan); text-decoration: none; display: block; margin-top: 1rem;">[VIEW REPO]</a>
+                    <h3>INFINITE SOLUTIONS</h3>
+                    <p style="color: var(--lime); font-size: 1.1rem; margin-bottom: 0.5rem;">2022 - 2024 | BACKEND DEV
+                    </p>
+                    <p>Built a custom ticketing platform backend from scratch. Designed core APIs and optimized an
+                        e-commerce dashboard interface.</p>
+                    <span style="color: var(--cyan); display: block; margin-top: 1rem;">[QUEST: BACKEND
+                        BOOTSTRAPPING]</span>
+                </div>
+                <div class="pixel-box magenta project-card">
+                    <h3>TOMUJIN TECHNOLOGY</h3>
+                    <p style="color: var(--lime); font-size: 1.1rem; margin-bottom: 0.5rem;">2022 | LEAD FE ENGINEER</p>
+                    <p>Led frontend architecture for the NFT.mn Marketplace. Partnered with design team on feasibility
+                        and interface usability.</p>
+                    <span style="color: var(--cyan); display: block; margin-top: 1rem;">[QUEST: UI/UX
+                        FEASIBILITY]</span>
+                </div>
+                <div class="pixel-box magenta project-card">
+                    <h3>INFINITE SOLUTIONS</h3>
+                    <p style="color: var(--lime); font-size: 1.1rem; margin-bottom: 0.5rem;">2021 | FRONTEND DEV</p>
+                    <p>Developed responsive web interfaces using React.js. Collaborated on MongolNFT and Complex.mn web
+                        applications.</p>
+                    <span style="color: var(--cyan); display: block; margin-top: 1rem;">[QUEST: REACT & RESPONSIVE
+                        UI]</span>
+                </div>
+                <div class="pixel-box magenta project-card">
+                    <h3>FREELANCE QUEST</h3>
+                    <p style="color: var(--lime); font-size: 1.1rem; margin-bottom: 0.5rem;">2020 - 2021 | FULL-STACK
+                    </p>
+                    <p>Created and deployed a custom manga reading application. Engineered front-to-back using React,
+                        Node, Express, and Google Cloud.</p>
+                    <span style="color: var(--cyan); display: block; margin-top: 1rem;">[SOLO QUEST: FULL-STACK
+                        BUILD]</span>
                 </div>
             </div>
         </section>
@@ -333,28 +503,69 @@
             <h2 class="section-title">CORE STATS</h2>
             <div class="stats-grid">
                 <div>
-                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--cyan)"><rect x="1" y="1" width="6" height="6"/><rect x="2" y="2" width="4" height="4" fill="var(--bg)"/><rect x="3" y="3" width="2" height="2" fill="var(--cyan)"/></svg> JAVASCRIPT [STR]</p>
-                    <div class="stat-bar-container"><div class="stat-bar" style="width: 95%"></div></div>
+                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--cyan)">
+                            <rect x="2" y="0" width="4" height="8" />
+                            <rect x="0" y="2" width="8" height="4" />
+                        </svg> BACK-END [STR]</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar" style="width: 93%"></div>
+                    </div>
+                    <p style="font-size: 1.1rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.2;">NestJS,
+                        Node.js, SQL, NoSQL, MongoDB, Express</p>
                 </div>
                 <div>
-                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--accent)"><path d="M4 0 L8 4 L4 8 L0 4 Z"/></svg> TYPESCRIPT [DEX]</p>
-                    <div class="stat-bar-container"><div class="stat-bar" style="width: 90%; background: var(--accent);"></div></div>
+                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--accent)">
+                            <rect x="0" y="0" width="8" height="2" />
+                            <rect x="0" y="3" width="8" height="2" />
+                            <rect x="0" y="6" width="8" height="2" />
+                        </svg> FRONT-END [DEX]</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar" style="width: 95%; background: var(--accent);"></div>
+                    </div>
+                    <p style="font-size: 1.1rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.2;">React.js,
+                        Next.js, JavaScript, HTML & CSS</p>
                 </div>
                 <div>
-                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--lime)"><rect x="0" y="0" width="8" height="2"/><rect x="0" y="3" width="8" height="2"/><rect x="0" y="6" width="8" height="2"/></svg> REACT [INT]</p>
-                    <div class="stat-bar-container"><div class="stat-bar" style="width: 85%; background: var(--lime);"></div></div>
+                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--lime)">
+                            <rect x="1" y="1" width="6" height="6" />
+                            <rect x="2" y="2" width="4" height="4" fill="var(--bg)" />
+                            <rect x="3" y="3" width="2" height="2" fill="var(--lime)" />
+                        </svg> CLOUD & DEVOPS [CON]</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar" style="width: 88%; background: var(--lime);"></div>
+                    </div>
+                    <p style="font-size: 1.1rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.2;">AWS, Amazon
+                        ECS, Containerization, DevOps</p>
                 </div>
                 <div>
-                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--cyan)"><rect x="2" y="0" width="4" height="8"/><rect x="0" y="2" width="8" height="4"/></svg> NODE.JS [CON]</p>
-                    <div class="stat-bar-container"><div class="stat-bar" style="width: 80%"></div></div>
+                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--cyan)">
+                            <path d="M4 0 L8 4 L4 8 L0 4 Z" />
+                        </svg> LOGIC & METHOD [INT]</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar" style="width: 92%"></div>
+                    </div>
+                    <p style="font-size: 1.1rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.2;">Problem
+                        Solving, Agile, FX Options</p>
                 </div>
                 <div>
-                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--accent)"><circle cx="4" cy="4" r="3"/></svg> UI DESIGN [CHA]</p>
-                    <div class="stat-bar-container"><div class="stat-bar" style="width: 75%; background: var(--accent);"></div></div>
+                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--accent)">
+                            <path d="M1 1 H7 V7 H1 Z M3 3 H5 V5 H3 Z" fill-rule="evenodd" />
+                        </svg> PRODUCT & RSCH [WIS]</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar" style="width: 90%; background: var(--accent);"></div>
+                    </div>
+                    <p style="font-size: 1.1rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.2;">Research
+                        Skills, Dashboard Building, E-Commerce</p>
                 </div>
                 <div>
-                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--lime)"><path d="M1 1 H7 V7 H1 Z M3 3 H5 V5 H3 Z" fill-rule="evenodd"/></svg> SYSTEM ARCH [WIS]</p>
-                    <div class="stat-bar-container"><div class="stat-bar" style="width: 88%; background: var(--lime);"></div></div>
+                    <p><svg class="icon" viewBox="0 0 8 8" fill="var(--lime)">
+                            <circle cx="4" cy="4" r="3" />
+                        </svg> WEB3 & TECH [CHA]</p>
+                    <div class="stat-bar-container">
+                        <div class="stat-bar" style="width: 85%; background: var(--lime);"></div>
+                    </div>
+                    <p style="font-size: 1.1rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.2;">Blockchain,
+                        Non-Fungible Tokens (NFTs)</p>
                 </div>
             </div>
         </section>
@@ -363,21 +574,30 @@
             <h2 class="section-title">SAVE GAME</h2>
             <div class="pixel-box lime">
                 <p>Ready to collaborate on your next big quest?</p>
-                <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
-                    <a href="mailto:alex@dev.null" class="btn" style="background: var(--bg); color: var(--lime); border: 2px solid var(--lime); width: fit-content;">EMAIL: alex@dev.null</a>
-                    <a href="#" class="btn" style="background: var(--bg); color: var(--cyan); border: 2px solid var(--cyan); width: fit-content;">TWITTER: @alex_codes</a>
-                    <a href="#" class="btn" style="background: var(--bg); color: var(--accent); border: 2px solid var(--accent); width: fit-content;">GITHUB: alex-arch</a>
+                <p style="margin-top: 1rem; color: var(--muted); font-size: 1.3rem; line-height: 1.4;">
+                    Email: khenmedekh.ganbaatar@gmail.com<br>
+                    LinkedIn: linkedin.com/in/khebe
+                </p>
+                <div class="contact-buttons" style="margin-top: 2rem; display: flex; flex-direction: row; flex-wrap: wrap; gap: 1.5rem;">
+                    <a href="mailto:khenmedekh.ganbaatar@gmail.com" class="btn"
+                        style="background: var(--bg); color: var(--lime); border: 2px solid var(--lime); width: fit-content;">EMAIL ME</a>
+                    <a href="https://www.linkedin.com/in/khebe" target="_blank" rel="noopener noreferrer" class="btn"
+                        style="background: var(--bg); color: var(--cyan); border: 2px solid var(--cyan); width: fit-content;">LINKEDIN</a>
+                    <a href="https://maps.google.com/?q=Ulaanbaatar,+Mongolia" target="_blank" rel="noopener noreferrer"
+                        class="btn"
+                        style="background: var(--bg); color: var(--accent); border: 2px solid var(--accent); width: fit-content;">LOCATION</a>
                 </div>
             </div>
         </section>
     </div>
 
     <footer>
-        <p>&copy; 2026 ALEX.DEV - ALL RIGHTS RESERVED</p>
+        <p>&copy; 2026 KHENMEDEKH GANBAATAR - ALL RIGHTS RESERVED</p>
         <p style="color: var(--muted); font-size: 0.8rem; margin-top: 1rem;">MADE WITH PIXELS AND NEON</p>
     </footer>
 
-    <button id="scroll-top" class="btn" style="position: fixed; bottom: 2rem; right: 2rem; display: none; z-index: 1001; padding: 0.5rem 1rem;">UP</button>
+    <button id="scroll-top" class="btn"
+        style="position: fixed; bottom: 2rem; right: 2rem; display: none; z-index: 1001; padding: 0.5rem 1rem;">UP</button>
 
     <script>
         // Loading Screen Logic
@@ -394,13 +614,13 @@
                     clearInterval(interval);
                     setTimeout(() => {
                         loader.style.opacity = '0';
-                        loader.style.transition = 'opacity 0.5s ease-out';
-                        setTimeout(() => loader.remove(), 500);
-                    }, 500);
+                        loader.style.transition = 'opacity 0.25s ease-out';
+                        setTimeout(() => loader.remove(), 250);
+                    }, 250);
                 }
                 bar.style.width = progress + '%';
                 text.innerText = Math.floor(progress) + '%';
-            }, 100);
+            }, 50);
         });
 
         // Scroll to Top Button Logic
@@ -416,15 +636,19 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+        // Smooth scrolling for navigation links and buttons
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
             });
         });
     </script>
 </body>
+
 </html>
